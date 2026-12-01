@@ -1,4 +1,9 @@
 # Sprint 1 - 2026-11-24
+
+Enllaç a Jira: [Backlog Projecte Kanban](https://daviddam2.atlassian.net/jira/software/projects/KBAN/boards/34/backlog)
+
+Enllaç a GitHub: [Repositori GitHub](https://github.com/DavidbfDAM2/ProjecteKanban/)
+
 ## Tasques a Jira:
 
 ![Sprint1](/documentacio/imatges/KANBAN_Sprint1.png)
