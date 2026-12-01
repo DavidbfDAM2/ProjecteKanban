@@ -6,7 +6,7 @@ Enllaç a GitHub: [Repositori GitHub](https://github.com/DavidbfDAM2/ProjecteKan
 
 ## Tasques a Jira:
 
-![Sprint1](/documentacio/imatges/KANBAN_Sprint1.png)
+![Jira Sprint1](/documentacio/imatges/KANBAN_Sprint1.png)
 
 Les tasques tenen definit quin membre de l'equip ha fet cadascuna. Les tasques que no tenen membre assignat és perquè s'han fet conjuntament, o bé, cadascú a fet una part.
 
