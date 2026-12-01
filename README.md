@@ -43,8 +43,10 @@ ProjecteKanban/
 │   │
 │   └── community-plugins.json
 ├── documentacio/
-│   ├── imatges/
-│   │   └── 1rEsborrany.png            # Prototip visual del tauler
+│   ├── imatges/                   # Imatges per documentar el projecte
+│   │   ├── CapturesGit            # Captures de pantalla de GitHub
+│   │   ├── Interficie             # Captures de pantalla de la Interficie
+│   │   └── BBDD                   # Captures de la Base de Dades
 │   │
 │   ├── memoria-pdf.css
 │   └── Sprint1.md
