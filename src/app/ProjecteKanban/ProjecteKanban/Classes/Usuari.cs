@@ -28,7 +28,6 @@ namespace ProjecteKanban.Classes
         {
             AssignarUsuariId(usuariId);
             AssignarNomUsuari(nomUsuari);
-
         }
 
         // MÈTODES DE LA CLASSE        
