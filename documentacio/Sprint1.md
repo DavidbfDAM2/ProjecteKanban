@@ -6,7 +6,7 @@ Enllaç a GitHub: [Repositori GitHub](https://github.com/DavidbfDAM2/ProjecteKan
 
 ## Tasques a Jira:
 
-![Jira Sprint1](/documentacio/imatges/KANBAN_Sprint1.png)
+![Jira Sprint1](imatges/KANBAN_Sprint1.png)
 
 Les tasques tenen definit quin membre de l'equip ha fet cadascuna. Les tasques que no tenen membre assignat és perquè s'han fet conjuntament, o bé, cadascú a fet una part.
 
@@ -20,11 +20,11 @@ Decidim dissenyar la Base de Dades amb MySQL Workbench perquè és l'eina que co
 
 ## Evolució del Git:
 
-![CapturaDia18](/documentacio/imatges/CapturesGit/Comit_dia18.png)
+![CapturaDia18](imatges/CapturesGit/Comit_dia18.png)
 
-![CapturaDia24](/documentacio/imatges/CapturesGit/Comit_dia24.png)
+![CapturaDia24](imatges/CapturesGit/Comit_dia24.png)
 
-![CapturaDia25](/documentacio/imatges/CapturesGit/Comit_dia25.png)
+![CapturaDia25](imatges/CapturesGit/Comit_dia25.png)
 
 ## Captures de pantalla del contingut dels fitxers i pantalles del projecte:
 
@@ -938,22 +938,22 @@ Taula d'entitats i atributs que té la Base de Dades:
 
 Diagrama de classes UML:
 
-![Diagrama Classes UML](/documentacio/imatges/BBDD/diagramaClassesUML.png)
+![Diagrama Classes UML](imatges/BBDD/diagramaClassesUML.png)
 
 Esquema ER fet amb Workbench:
 
-![Esquema ER](/documentacio/imatges/BBDD/EsquemaER_BDD.png)
+![Esquema ER](imatges/BBDD/EsquemaER_BDD.png)
 
 
 ## Disseny interfície:
 
 Prototip de la interficie:
 
-![esborrany](/documentacio/imatges/1rEsborrany.png)
+![esborrany](imatges/1rEsborrany.png)
 
 Disseny de la interficie a Visual Studio en WPF:
 
-![InterficieWPF](/documentacio/imatges/Interficie/capturaEsborranyInterficie.png)
+![InterficieWPF](imatges/Interficie/capturaEsborranyInterficie.png)
 
 ## Ús de IA
 

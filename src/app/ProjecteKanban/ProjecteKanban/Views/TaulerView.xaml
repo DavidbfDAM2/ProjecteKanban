@@ -5,43 +5,57 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:ProjecteKanban.Views"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="450" d:DesignWidth="700"
+             Foreground="{StaticResource ColorText}">
     
     <UserControl.Resources>
         
-        <Style x:Key="EstilColumna" TargetType="Border">
-            <Setter Property="Background" Value="#A18172" />
-            <Setter Property="CornerRadius" Value="10" />
+        <Style x:Key="EstilColumna" TargetType="Border" BasedOn="{StaticResource EstilPanell}">
+            <Setter Property="Background" Value="{StaticResource FonsColumna}" />
             <Setter Property="Margin" Value="6,0" />
             <Setter Property="Padding" Value="12" />
         </Style>
         
         <Style x:Key="EstilTitolColumna" TargetType="TextBlock">
-            <Setter Property="Background" Value="#F5EFEC" />
             <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="TextAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
         </Style>
         
-        <Style x:Key="EstilBotoAfegir" TargetType="Button">
+        <Style x:Key="EstilBotoPetit" TargetType="Button" BasedOn="{StaticResource EstilBoto}">
+            <Setter Property="MinWidth" Value="30" />
+            <Setter Property="Padding" Value="5,2" />
+        </Style>
+
+        <Style x:Key="EstilBotoAfegir" TargetType="Button" BasedOn="{StaticResource EstilBotoPetit}">
             <Setter Property="Content" Value="+" />
-            <Setter Property="Width" Value="32" />
-            <Setter Property="Height" Value="28" />
             <Setter Property="HorizontalAlignment" Value="Right" />
+            <Setter Property="ToolTip" Value="Afegeix una tasca" />
+            <Setter Property="AutomationProperties.Name" Value="Afegeix una tasca" />
+        </Style>
+        <Style x:Key="EstilOpcionsColumna" TargetType="Button" BasedOn="{StaticResource EstilBotoPetit}">
+            <Setter Property="Content" Value="⋯" />
+            <Setter Property="ToolTip" Value="Opcions de la columna" />
+            <Setter Property="AutomationProperties.Name" Value="Opcions de la columna" />
         </Style>
         
     </UserControl.Resources>
 
-    <Grid Background="#E8EBED">
-        <Grid Margin="18">
+    <Border Margin="18" Style="{StaticResource EstilPanell}" Padding="12">
+        <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
-            <TextBlock Margin="6,0,6,14"
-                       Text="Projecte de prova"
-                       FontSize="22"
-                       FontWeight="SemiBold" />
+            <DockPanel Margin="6,0,6,14">
+                <Button x:Name="BotoAfegeixColumna" DockPanel.Dock="Right" Content="+ Columna"
+                        Style="{StaticResource EstilBotoPrincipal}" />
+                <Button x:Name="BotoResponsables" DockPanel.Dock="Right" Content="Responsables"
+                        Margin="8,0" Style="{StaticResource EstilBoto}" />
+                <TextBlock Text="Projecte de prova" VerticalAlignment="Center"
+                           TextTrimming="CharacterEllipsis" Style="{StaticResource EstilTitol}" />
+            </DockPanel>
 
             <Grid Grid.Row="1">
                 <Grid.ColumnDefinitions>
@@ -52,11 +66,23 @@
 
                 <Border Grid.Column="0" Style="{StaticResource EstilColumna}">
                     <DockPanel>
-                        <Button DockPanel.Dock="Bottom" Style="{StaticResource EstilBotoAfegir}" />
-                        <TextBlock DockPanel.Dock="Top" Text="ToDo" Style="{StaticResource EstilTitolColumna}" />
+                        <Button x:Name="BotoTascaToDo" DockPanel.Dock="Bottom" Style="{StaticResource EstilBotoAfegir}" />
+                        <Border DockPanel.Dock="Top" Style="{StaticResource EstilTargeta}" Padding="8,4">
+                            <DockPanel>
+                                <Button x:Name="BotoOpcionsToDo" DockPanel.Dock="Right" Margin="4,0,0,0"
+                                        Style="{StaticResource EstilOpcionsColumna}" />
+                                <TextBlock Text="ToDo" Style="{StaticResource EstilTitolColumna}" />
+                            </DockPanel>
+                        </Border>
                         <StackPanel Margin="0,10">
-                            <Border Background="#F5EFEC" CornerRadius="6" Padding="10">
-                                <TextBlock Text="Tasca de prova" TextWrapping="Wrap" />
+                            <Border Style="{StaticResource EstilTargeta}">
+                                <DockPanel>
+                                    <Button x:Name="BotoOpcionsTasca" DockPanel.Dock="Bottom" Content="⋯"
+                                            Margin="0,4,0,0" HorizontalAlignment="Right"
+                                            AutomationProperties.Name="Opcions de la tasca"
+                                            Style="{StaticResource EstilBotoPetit}" />
+                                    <TextBlock Text="Tasca de prova" TextWrapping="Wrap" />
+                                </DockPanel>
                             </Border>
                         </StackPanel>
                     </DockPanel>
@@ -64,20 +90,32 @@
 
                 <Border Grid.Column="1" Style="{StaticResource EstilColumna}">
                     <DockPanel>
-                        <Button DockPanel.Dock="Bottom" Style="{StaticResource EstilBotoAfegir}" />
-                        <TextBlock DockPanel.Dock="Top" Text="Doing" Style="{StaticResource EstilTitolColumna}" />
+                        <Button x:Name="BotoTascaDoing" DockPanel.Dock="Bottom" Style="{StaticResource EstilBotoAfegir}" />
+                        <Border DockPanel.Dock="Top" Style="{StaticResource EstilTargeta}" Padding="8,4">
+                            <DockPanel>
+                                <Button x:Name="BotoOpcionsDoing" DockPanel.Dock="Right" Margin="4,0,0,0"
+                                        Style="{StaticResource EstilOpcionsColumna}" />
+                                <TextBlock Text="Doing" Style="{StaticResource EstilTitolColumna}" />
+                            </DockPanel>
+                        </Border>
                         <StackPanel Margin="0,10" />
                     </DockPanel>
                 </Border>
 
                 <Border Grid.Column="2" Style="{StaticResource EstilColumna}">
                     <DockPanel>
-                        <Button DockPanel.Dock="Bottom" Style="{StaticResource EstilBotoAfegir}" />
-                        <TextBlock DockPanel.Dock="Top" Text="Done" Style="{StaticResource EstilTitolColumna}" />
+                        <Button x:Name="BotoTascaDone" DockPanel.Dock="Bottom" Style="{StaticResource EstilBotoAfegir}" />
+                        <Border DockPanel.Dock="Top" Style="{StaticResource EstilTargeta}" Padding="8,4">
+                            <DockPanel>
+                                <Button x:Name="BotoOpcionsDone" DockPanel.Dock="Right" Margin="4,0,0,0"
+                                        Style="{StaticResource EstilOpcionsColumna}" />
+                                <TextBlock Text="Done" Style="{StaticResource EstilTitolColumna}" />
+                            </DockPanel>
+                        </Border>
                         <StackPanel Margin="0,10" />
                     </DockPanel>
                 </Border>
             </Grid>
         </Grid>
-    </Grid>
+    </Border>
 </UserControl>

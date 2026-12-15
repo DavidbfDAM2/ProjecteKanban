@@ -1,0 +1,67 @@
+<Window x:Class="ProjecteKanban.Views.ResponsablesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Gestió de responsables"
+        Width="660"
+        MinWidth="560"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource FonsFinestra}" Foreground="{StaticResource ColorText}">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.ColumnSpan="2" Margin="0,0,0,14"
+                   Text="Gestió de responsables" Style="{StaticResource EstilTitol}" />
+
+        <Border Grid.Row="1" Margin="0,0,8,0" Padding="14" Style="{StaticResource EstilPanell}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <DockPanel Margin="0,0,0,8">
+                    <Button x:Name="BotoNou" DockPanel.Dock="Right" Content="+ Nou" Style="{StaticResource EstilBoto}" />
+                    <Label Content="_Responsables" Target="{Binding ElementName=LlistaResponsables}"
+                           Padding="0,0,6,0" VerticalAlignment="Center" FontWeight="SemiBold" />
+                </DockPanel>
+
+                <ListBox x:Name="LlistaResponsables" Grid.Row="1" MinHeight="140" SelectedIndex="0">
+                    <ListBoxItem Content="Laia Puig" />
+                    <ListBoxItem Content="Pol Serra" />
+                    <ListBoxItem Content="Júlia Costa" />
+                </ListBox>
+
+                <Button x:Name="BotoElimina" Grid.Row="2" Margin="0,10,0,0"
+                        HorizontalAlignment="Left" Content="Elimina el seleccionat" Style="{StaticResource EstilBoto}" />
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Grid.Column="1" Margin="8,0,0,0" Padding="14"
+                Background="{StaticResource FonsFormulari}" Style="{StaticResource EstilPanell}">
+            <StackPanel>
+                <TextBlock x:Name="TitolFormulari" Text="Edita el responsable" FontSize="16" FontWeight="SemiBold" />
+                <Label Content="_Nom" Target="{Binding ElementName=NomResponsable}" Padding="0,12,0,4" />
+                <TextBox x:Name="NomResponsable" MinHeight="28" Text="Laia Puig" />
+
+                <StackPanel Margin="0,16,0,0" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="BotoCancella" Content="Cancel·la" MinWidth="76" Margin="0,0,8,0"
+                            Style="{StaticResource EstilBoto}" />
+                    <Button x:Name="BotoDesa" Content="Desa" MinWidth="76" Style="{StaticResource EstilBotoPrincipal}" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <Button x:Name="BotoTanca" Grid.Row="2" Grid.Column="1" Margin="0,14,0,0"
+                HorizontalAlignment="Right" MinWidth="84" Content="Tanca" Style="{StaticResource EstilBoto}" />
+    </Grid>
+</Window>

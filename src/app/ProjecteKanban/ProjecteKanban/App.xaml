@@ -4,6 +4,90 @@
              xmlns:local="clr-namespace:ProjecteKanban"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-         
+        <SolidColorBrush x:Key="FonsFinestra" Color="#E9DDD6" />
+        <SolidColorBrush x:Key="FonsPanell" Color="#E8EBED" />
+        <SolidColorBrush x:Key="FonsFormulari" Color="#CEB8AD" />
+        <SolidColorBrush x:Key="FonsTargeta" Color="#F5EFEC" />
+        <SolidColorBrush x:Key="FonsColumna" Color="#A18172" />
+        <SolidColorBrush x:Key="ColorAccent" Color="#705044" />
+        <SolidColorBrush x:Key="ColorVora" Color="#B09A8E" />
+        <SolidColorBrush x:Key="ColorText" Color="#2C211D" />
+
+        <Style x:Key="EstilPanell" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource FonsPanell}" />
+            <Setter Property="BorderBrush" Value="{StaticResource ColorVora}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="18" />
+        </Style>
+
+        <Style x:Key="EstilTargeta" TargetType="Border" BasedOn="{StaticResource EstilPanell}">
+            <Setter Property="Background" Value="{StaticResource FonsTargeta}" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="10" />
+        </Style>
+
+        <Style x:Key="EstilTitol" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="22" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+
+        <Style x:Key="EstilBoto" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource FonsTargeta}" />
+            <Setter Property="Foreground" Value="{StaticResource ColorText}" />
+            <Setter Property="BorderBrush" Value="{StaticResource ColorVora}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="12,5" />
+            <Setter Property="MinHeight" Value="30" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="VoraBoto" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6">
+                            <ContentPresenter Margin="{TemplateBinding Padding}"
+                                              HorizontalAlignment="Center" VerticalAlignment="Center"
+                                              RecognizesAccessKey="True" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="VoraBoto" Property="Opacity" Value="0.85" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="VoraBoto" Property="Opacity" Value="0.7" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="VoraBoto" Property="BorderBrush" Value="{StaticResource ColorText}" />
+                                <Setter TargetName="VoraBoto" Property="BorderThickness" Value="2" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="VoraBoto" Property="Opacity" Value="0.5" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="EstilBotoPrincipal" TargetType="Button" BasedOn="{StaticResource EstilBoto}">
+            <Setter Property="Background" Value="{StaticResource ColorAccent}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="{StaticResource FonsTargeta}" />
+            <Setter Property="BorderBrush" Value="{StaticResource ColorVora}" />
+            <Setter Property="Padding" Value="6,3" />
+        </Style>
+        <Style TargetType="PasswordBox">
+            <Setter Property="Background" Value="{StaticResource FonsTargeta}" />
+            <Setter Property="BorderBrush" Value="{StaticResource ColorVora}" />
+            <Setter Property="Padding" Value="6,3" />
+        </Style>
+        <Style TargetType="ListBox">
+            <Setter Property="Background" Value="{StaticResource FonsTargeta}" />
+            <Setter Property="BorderBrush" Value="{StaticResource ColorVora}" />
+        </Style>
     </Application.Resources>
 </Application>

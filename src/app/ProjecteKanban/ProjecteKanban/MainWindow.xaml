@@ -12,6 +12,32 @@
         Background="#E8EBED"
         WindowStartupLocation="CenterScreen">
     <Grid>
-        <views:LoginView/>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="175" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border BorderBrush="{StaticResource ColorVora}" BorderThickness="0,0,1,0" Padding="14">
+            <DockPanel>
+                <Button x:Name="BotoInici" DockPanel.Dock="Top" Content="Inici" Margin="0,0,0,16"
+                        Style="{StaticResource EstilBoto}" />
+                <Border DockPanel.Dock="Bottom" Margin="0,14,0,0" Style="{StaticResource EstilTargeta}">
+                    <TextBlock Text="@usuari" />
+                </Border>
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="Projectes" FontWeight="SemiBold" Margin="0,0,0,8" />
+                    <ListBox x:Name="LlistaProjectes" SelectedIndex="0">
+                        <ListBoxItem Content="Projecte de prova" />
+                        <ListBoxItem Content="Tasques de classe" />
+                        <ListBoxItem Content="Projecte final" />
+                    </ListBox>
+                </DockPanel>
+            </DockPanel>
+        </Border>
+
+        <ContentControl x:Name="ContingutPrincipal" Grid.Column="1"
+                        HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+            <views:TaulerView />
+        </ContentControl>
     </Grid>
 </Window>
