@@ -6,7 +6,8 @@
 body              { font-family: "Times New Roman", serif; font-size: 12pt; line-height: 1.5; color: #000; margin: 0; }/* Estil general del text del document. */
 p                 { margin: 0 0 12pt; text-align: justify; text-indent: 0; orphans: 2; widows: 2; }             /* Paràgrafs: espai inferior de 12 pt, alineació justificada i sense sagnat inicial. Orphans i widows eviten deixar una sola línia del paràgraf aïllada entre pàgines. */
 h1,h2,h3,h4       { font-family: inherit; font-weight: bold; line-height: 1.5; text-align: left; break-after: avoid; break-inside: avoid; }/* Format comú dels títols de nivell 1 a 4: mateixa família de lletra, negreta, interlineat 1,5, alineats a l'esquerra i sense separar-los del text següent. */
-h1                { font-size: 16pt; margin: 0 0 24pt; break-before: page; }                                   /* Títol principal de capítol: 16 pt, espai inferior de 24 pt i inici en pàgina nova. */
+h1                { font-size: 16pt; margin: 0 0 24pt; }                                                       /* Títol principal de capítol: 16 pt i espai inferior de 24 pt. */
+h1[data-memoria-chapter] { break-before: page; }                                                              /* Inicia una pàgina nova a partir del segon títol de nivell 1. */
 h2,h3,h4          { font-size: 12pt; margin: 18pt 0 12pt; }                                                    /* Subtítols de nivells 2, 3 i 4: 12 pt, amb espai abans i després per separar-los del text. */
 a                 { color: #000; text-decoration: none; overflow-wrap: anywhere; }                           /* Enllaços en negre i sense subratllat; les adreces llargues poden saltar de línia. */
 .cover            { height: 230mm; position: relative; text-align: center; break-after: page; }                /* Portada: ocupa 230 mm d'alçada, centra el contingut i acaba amb un salt de pàgina. */
@@ -35,7 +36,20 @@ img,svg           { max-width: 100%; max-height: 210mm; object-fit: contain; }  
 figure            { break-inside: avoid; margin: 12pt 0; }                                                     /* Figures: es mantenen senceres en una mateixa pàgina i tenen espai vertical de 12 pt. */
 figcaption,.footnotes { font-size: 10pt; line-height: 1; }                                                     /* Peu de figura i notes a peu de pàgina: text de 10 pt amb interlineat senzill. */
 pre               { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 10pt; }                         /* Blocs de codi: permeten salts de línia dins de línies llargues i redueixen la lletra a 10 pt. */
-code              { font-family: Consolas, monospace; }                                                        /* Text de codi en línia: s'escriu amb una tipografia monoespaiada. */
+code              { font-family: Consolas, monospace; }                                                        /* Tipografia monoespaiada per al codi. */
+.memoria-code-block { margin: 12pt 0; }
+.memoria-code-line  { margin: 0; padding-inline: 8pt; color: #222; background: #f7f7f7; break-inside: avoid; }
+.memoria-code-line:first-child { padding-top: 6pt; }
+.memoria-code-line:last-child  { padding-bottom: 6pt; }
+
+/* Paleta clara per als tokens de Prism que genera Obsidian. */
+.memoria-code-line .token:is(.comment, .prolog, .doctype, .cdata) { color: #62676d; }
+.memoria-code-line .token.punctuation { color: #555; }
+.memoria-code-line .token:is(.tag, .operator, .deleted) { color: #b42340; }
+.memoria-code-line .token:is(.keyword, .atrule) { color: #a52265; }
+.memoria-code-line .token:is(.attr-name, .string, .char, .inserted) { color: #17703c; }
+.memoria-code-line .token:is(.attr-value, .function, .class-name) { color: #8a6000; }
+.memoria-code-line .token:is(.boolean, .number, .constant, .symbol) { color: #734ca0; }
 ul,ol             { padding-left: 8mm; }                                                                       /* Llistes numerades i amb punts: reserva 8 mm a l'esquerra per als marcadors. */
 .memoria-header   { position: absolute; top: 14mm; left: 30mm; right: 25mm; font-size: 10pt; line-height: 1.2; white-space: nowrap; overflow: hidden; }/* Capçaleres afegides pel complement després de calcular les pàgines. Es col·loquen a 14 mm de dalt, respectant els marges laterals del text. */
 .memoria-header.senar { text-align: right; font-style: italic; }                                               /* Capçalera de pàgina senar: alineada a la dreta i en cursiva. */
