@@ -6,8 +6,12 @@
         xmlns:local="clr-namespace:ProjecteKanban"
         xmlns:views="clr-namespace:ProjecteKanban.Views"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Projecte Kanban"
+        Height="620"
+        Width="900"
+        Background="#E8EBED"
+        WindowStartupLocation="CenterScreen">
     <Grid>
-        <views:TaulerView/>
+        <views:LoginView/>
     </Grid>
 </Window>

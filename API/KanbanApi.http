@@ -1,0 +1,6 @@
+@KanbanApi_HostAddress = http://localhost:5111
+
+GET {{KanbanApi_HostAddress}}/api/health
+Accept: application/json
+
+###
