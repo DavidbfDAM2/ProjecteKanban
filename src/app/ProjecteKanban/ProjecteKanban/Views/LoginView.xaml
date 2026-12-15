@@ -1,0 +1,208 @@
+﻿<UserControl x:Class="ProjecteKanban.Views.LoginView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:ProjecteKanban.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+
+    <UserControl.Resources>
+
+        <!-- ETIQUETES -->
+        <Style x:Key="EstilEtiqueta" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="#5C4A41" />
+            <Setter Property="Margin" Value="0,0,0,7" />
+        </Style>
+
+        <!-- CAMP DE TEXT -->
+        <Style x:Key="EstilCamp" TargetType="TextBox">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Height" Value="40" />
+            <Setter Property="Padding" Value="10,0" />
+            <Setter Property="Foreground" Value="#3F332C" />
+            <Setter Property="CaretBrush" Value="#3F332C" />
+            <Setter Property="Background" Value="#FFFFFF" />
+            <Setter Property="BorderBrush" Value="#D5CBC3" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="Center"
+                                          Focusable="False"
+                                          HorizontalScrollBarVisibility="Hidden"
+                                          VerticalScrollBarVisibility="Hidden" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- CAMP DE CONTRASENYA -->
+        <Style x:Key="EstilContrasenya" TargetType="PasswordBox">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Height" Value="40" />
+            <Setter Property="Padding" Value="10,0" />
+            <Setter Property="Foreground" Value="#3F332C" />
+            <Setter Property="CaretBrush" Value="#3F332C" />
+            <Setter Property="Background" Value="#FFFFFF" />
+            <Setter Property="BorderBrush" Value="#D5CBC3" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="PasswordBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="Center"
+                                          Focusable="False"
+                                          HorizontalScrollBarVisibility="Hidden"
+                                          VerticalScrollBarVisibility="Hidden" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- BOTÓ PRINCIPAL -->
+        <Style x:Key="EstilBotoPrincipal" TargetType="Button">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="#F5EFEC" />
+            <Setter Property="Background" Value="#A18172" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="26,7" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Fons"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="6">
+                            <ContentPresenter Margin="{TemplateBinding Padding}"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Fons" Property="Background" Value="#8F7061" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Fons" Property="Opacity" Value="0.88" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- BOTÓ SECUNDARI (CREAR COMPTE) -->
+        <Style x:Key="EstilBotoEnllac" TargetType="Button">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="#A18172" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="2" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <TextBlock x:Name="Text"
+                                   Text="{TemplateBinding Content}"
+                                   Foreground="{TemplateBinding Foreground}"
+                                   Margin="{TemplateBinding Padding}"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" />
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Text" Property="TextDecorations" Value="Underline" />
+                                <Setter TargetName="Text" Property="Foreground" Value="#7A5F52" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Text" Property="Opacity" Value="0.8" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </UserControl.Resources>
+
+    <!-- FONS -->
+    <Grid Background="#E8EBED">
+
+        <!-- TARGETA -->
+        <Border Width="360"
+                Padding="12"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Background="#A18172"
+                CornerRadius="10">
+
+            <Border Background="#F5EFEC"
+                    CornerRadius="6"
+                    Padding="28,26">
+
+                <Grid MinHeight="386">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- FORMULARI -->
+                    <StackPanel>
+
+                        <TextBlock Text="NOM" Style="{StaticResource EstilEtiqueta}" />
+
+                        <TextBox x:Name="TxtNom" Style="{StaticResource EstilCamp}" />
+
+                        <TextBlock Text="CONTRASENYA"
+                                   Margin="0,22,0,7"
+                                   Style="{StaticResource EstilEtiqueta}" />
+
+                        <PasswordBox x:Name="PwdContrasenya"
+                                     Style="{StaticResource EstilContrasenya}"
+                                     KeyDown="PwdContrasenya_KeyDown" />
+
+                        <Button x:Name="BtnLogin"
+                                Content="LOGIN"
+                                Margin="0,28,0,0"
+                                HorizontalAlignment="Center"
+                                Style="{StaticResource EstilBotoPrincipal}"
+                                Click="BtnLogin_Click" />
+
+                    </StackPanel>
+
+                    <!-- CREAR COMPTE -->
+                    <Button x:Name="BtnCrearCompte"
+                            Grid.Row="2"
+                            Content="Crear compte"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Bottom"
+                            Style="{StaticResource EstilBotoEnllac}"
+                            Click="BtnCrearCompte_Click" />
+
+                </Grid>
+            </Border>
+        </Border>
+    </Grid>
+</UserControl>

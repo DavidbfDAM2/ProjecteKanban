@@ -6,8 +6,11 @@
         xmlns:local="clr-namespace:ProjecteKanban"
         xmlns:views="clr-namespace:ProjecteKanban.Views"
         mc:Ignorable="d"
-        Title="Projecte Kanban" Height="520" Width="900" MinHeight="460" MinWidth="760"
-        Background="{StaticResource FonsFinestra}" Foreground="{StaticResource ColorText}">
+        Title="Projecte Kanban"
+        Height="620"
+        Width="900"
+        Background="#E8EBED"
+        WindowStartupLocation="CenterScreen">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="175" />

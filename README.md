@@ -79,6 +79,16 @@ ProjecteKanban/
 │   │           ├── MainWindow.xaml        # Finestra que carrega TaulerView
 │   │           ├── MainWindow.xaml.cs
 │   │           └── ProjecteKanban.csproj
+│   ├── api/
+│   │   ├── ProjecteKanbanAPI.sln      # Solució de l'API
+│   │   ├── database/
+│   │   │   └── init.sql               # Script adaptat per a kanban_idi
+│   │   └── KanbanAPI/                 # API REST ASP.NET Core
+│   │       ├── Controllers/
+│   │       ├── DAL/
+│   │       ├── Program.cs
+│   │       ├── Startup.cs
+│   │       └── appsettings.json
 │   └── database/
 │       ├── kanban.mwb                 # Model de MySQL Workbench
 │       └── schema.sql                 # Script de creació de la base de dades
